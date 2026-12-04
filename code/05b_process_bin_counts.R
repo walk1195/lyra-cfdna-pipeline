@@ -45,8 +45,9 @@ setwd('/projects/standard/modianoj/shared/walk1195/lyra')
 # ------------------------------------------------------
 # Read in metadata
 # ------------------------------------------------------
-metadata <- read.table(file='proj132/Results/bin_counts/lyra_plate1_metadata_clean.tsv', sep='\t', header=T)
+#metadata <- read.table(file='proj132/Results/bin_counts/lyra_plate1_metadata_clean.tsv', sep='\t', header=T)
 
+metadata <- read.table(file='inputs/lyra1_training_set_metadatacsv', sep=',', header=T)
 
 ################################################################################
 # Merge bin counts across all samples

@@ -19,11 +19,11 @@ source config/pipeline_config.sh
 #           │   ├── fastqs_trimmed/             (TRIM_DIR)
 #           │   ├── bams/                       (BAM_DIR)
 #           │       ├── dedup/                  (BAM_DEDUP_DIR)
-#           └── results/                        (OUT_DIR)
-#               ├── fastqc/                     (FASTQC_DIR)
-#               ├── fastqc_trimmed/             (FASTQC_TRIM_DIR)
-#               ├── bam_qc/                     (QC_DIR)
-#               └── bins/${BIN_SIZE}/           (BIN_DIR)
+#           ├── fastqc/                     (FASTQC_DIR)
+#           ├── fastqc_trimmed/             (FASTQC_TRIM_DIR)
+#           ├── bam_qc/                     (QC_DIR)
+#           └── bins                       
+#               └── 500kb/                  (BIN_DIR)
 
 
 ALL_DIRS=(
@@ -38,6 +38,7 @@ ALL_DIRS=(
     "${FASTQC_TRIM_DIR}"
     "${QC_DIR}"
     "${BIN_DIR}"
+    "${FRAG_LEN_DIR}"
 )
 
 for dir in "${ALL_DIRS[@]}"; do

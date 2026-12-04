@@ -17,7 +17,7 @@
 # -------------------------------------------------------------------------------------------
 echo "Summarizing QC metrics...."
 
-Rscript 05a_summarize_bam_qc.R -s ${BIN_SIZE}
+Rscript 05a_summarize_bam_qc.R
 
 echo "Finished processing ${SAMPLE}. Results can be found at /scratch.global/walk1195/lyra/${PROJ_ID}/ "
 
@@ -33,7 +33,7 @@ Rscript 05b_process_bin_counts.R -s ${BIN_SIZE}
 # -------------------------------------------------------------------------------------------
 echo "Plotting genome coverage...."
 
-Rscript 06_plot_genome_coverage.R -s ${BIN_SIZE}
+Rscript 06_plot_genome_coverage.R
 
 
 echo "Finished processing ${PROJ_ID} samples. Results can be found at ${OUT_DIR}"
