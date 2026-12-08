@@ -34,10 +34,12 @@ module load apptainer
 module load samtools
 module load bwa
 module load trimmomatic
+module load cutadapt
 module load fastqc
 module load picard
 module load bedtools
 module load R/4.4.0-openblas-rocky8
+module load java/openjdk-21.0.2
 
 echo $(which bwa)
 echo $(which samtools)
@@ -73,21 +75,25 @@ else
     echo "Skipping merge step for ${SAMPLE} (MERGE_FASTQ=${MERGE_FASTQ:-unset})"
 fi
 
+# ==========================================================================================
+# FASTQC
+# ==========================================================================================
+bash pipeline/01c_fastqc.sh
 
 # ==========================================================================================
-# Trim fastqs -- for AVITI only
+# Trim fastqs
 # ==========================================================================================
-#bash pipeline/01c_trim_fastq.sh
+bash pipeline/01d_trim_fastq.sh
 
 # ==========================================================================================
 # Map to genome
 # ==========================================================================================
 
 # If UG100 samples
-bash pipeline/02a_map_cram.sh
+bash pipeline/02a_map_fastq.sh
 
 # If AVITI samples
-#bash pipeline/02b_map_fastq.sh
+#bash pipeline/02b_map_aviti.sh
 
 # ==========================================================================================
 # Deduplicate -- for PCR-based sequencing only
@@ -100,13 +106,13 @@ bash pipeline/03a_mark_duplicates.sh
 bash pipeline/03b_collect_qc_metrics.sh
 
 # ==========================================================================================
-# Count genomic bin coverage
-# ==========================================================================================
-bash pipeline/04_count_bins.sh
-
-# ==========================================================================================
 # Extract fragment lengths
 # ==========================================================================================
-bash pipeline/05_extract_frag_length.sh
+bash pipeline/04_extract_frag_length.sh
+
+# ==========================================================================================
+# Count genomic bin coverage
+# ==========================================================================================
+bash pipeline/05_count_bins.sh
 
 echo "Finished processing ${SAMPLE}. Results can be found at ${OUT_DIR}"

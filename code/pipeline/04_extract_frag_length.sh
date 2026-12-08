@@ -5,7 +5,7 @@
 ############################################################################################
 
 
-### If Ultima....
+### IF ULTIMA.....
 
 samtools view -F 2308 -q 30 "${BAM_DEDUP_DIR}/${SAMPLE}_dedup.bam" | \
   awk '{c[length($10)]++} END{for(l in c) print l"\t"c[l]}' | \
@@ -20,6 +20,28 @@ samtools view -F 2308 -q 30 "${BAM_DEDUP_DIR}/${SAMPLE}_dedup.bam" | \
 
 # Column 10 grabs the read sequence (SEQ), prints the length
 
-### If Aviti....
+### IF AVITI......
 
-# Extract column 9 (TLEN)
+# Restrict aviti insert sizes to <295 bp (TLEN scores, column 9) - or whatever the UG100 adapter overlap threshold allows (300-min_adapter_overlap)
+
+# Also match the min threshold (50 or 80 bp)
+
+# Process the same:
+		
+		# Adapter trimming: Use fastp or cutadapt in paired-end mode (--detect_adapter_for_pe in fastp) so reads shorter than the AVITI read cycle length (e.g., 2x150 bp) have read-through adapters cleanly stripped prior to mapping.
+
+		# align
+
+		# extract properly paired reads, remove unmapped reads, secondary alignments, duplicates, low qual reads
+
+		# extract abs of TLEN
+
+
+
+		##### COMPARISON
+
+		# normalize histogram bin counts by total # filtered fragments within the min,max window
+
+		# Calculate ratios of 100-150, vs 151-220 bp
+
+		# Check for modal peak position (166-167) 

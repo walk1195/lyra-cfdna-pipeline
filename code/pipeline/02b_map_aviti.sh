@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# TODO: this is old -- merge with 02a_map_fastq.sh, so that it runs this mapping if the samples are aviti
+
 ############################################################################################
 # Run bwa-mem -- AVITI24 FASTQS
 ############################################################################################

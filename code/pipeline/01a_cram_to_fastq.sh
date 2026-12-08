@@ -18,4 +18,4 @@ CRAM=$(find "${RAW_DIR}" -maxdepth 1 -regextype posix-extended \
 
 OUT_FILE="${FASTQ_DIR}/${SAMPLE}.fastq"
 
-samtools fastq -T "*" -0 "${FASTQ_DIR}/${SAMPLE}.fastq" "${CRAM}" # -0 for single-end reads, -T to retain all CRAM tags
+samtools fastq -T b3,rq,i5,i7 -0 "${FASTQ_DIR}/${SAMPLE}.fastq" "${CRAM}" # -0 for single-end reads, -T to retain certain CRAM tags

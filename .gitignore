@@ -2,6 +2,7 @@
 *fastqc*/
 *logs*/
 *bins*/
+*software_out*/
 
 # Ignoring output dir
 out/
@@ -14,6 +15,9 @@ inputs/
 slurm-*.out
 *.err
 *.out
+
+# Ignore proj notes
+notes.md
 
 # Ignore worklog
 worklog.md
