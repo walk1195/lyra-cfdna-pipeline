@@ -4,6 +4,7 @@
 # Extracting fragment length
 ############################################################################################
 
+echo "Extracting fragment lengths for short samples..."
 
 ### IF ULTIMA.....
 
@@ -11,6 +12,7 @@ samtools view -F 2308 -q 30 "${BAM_DEDUP_DIR}/${SAMPLE}_dedup.bam" | \
   awk '{c[length($10)]++} END{for(l in c) print l"\t"c[l]}' | \
   sort -n > "${FRAG_LEN_DIR}/${SAMPLE}_frag_lengths.tsv"
 
+echo "Fragment length quantification complete."
 
 # -F 2308 = 4 +256 + 2048
         # 4 = unmapped reads

@@ -11,3 +11,5 @@ bedtools coverage \
         -b ${BAM_DEDUP_DIR}/${SAMPLE}_dedup.bam \
         -counts \
         > ${BIN_DIR}/${SAMPLE}_counts.txt
+
+echo "Bin coverage analysis complete."

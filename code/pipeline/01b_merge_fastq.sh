@@ -12,3 +12,5 @@ cd ${OUT_DIR}
 OUT_DIR="/scratch.global/walk1195/lyra/${PROJ_ID}/fastqs/"
 
 cat ${SAMPLE}-*-*.fastq > ${OUT_DIR}${SAMPLE}.fastq
+
+echo "Merging complete."

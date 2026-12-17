@@ -26,6 +26,8 @@ if [[ "${PLATFORM}" == "ultima" ]]; then
         -o ${TRIM_DIR}/${SAMPLE}_trimmed.fastq \
         ${FASTQ_DIR}/${SAMPLE}.fastq
 
+    echo "Trimming complete."
+
 # If AVITI24 samples - Run trimmomatic
 elif [[ "${PLATFORM}" == "aviti" ]]; then
 
@@ -34,6 +36,8 @@ elif [[ "${PLATFORM}" == "aviti" ]]; then
         ${FASTQ_DIR}/${SAMPLE}.fastq \
         ${TRIM_DIR}/${SAMPLE}_trimmed.fastq \
         LEADING:3 TRAILING:3 SLIDINGWINDOW:4:20 MINLEN:${MIN_LEN}
+    
+    echo "Trimming complete."
 
 else
     echo "ERROR: Platform must be 'ultima' or 'aviti' (got '${PLATFORM}')" >&2
@@ -47,3 +51,5 @@ fi
 echo "Running fastqc on trimmed reads...."
 
 fastqc -t ${SLURM_CPUS_PER_TASK} --extract -o ${FASTQC_TRIM_DIR} ${TRIM_DIR}/${SAMPLE}_trimmed.fastq
+
+echo "fastqc of trimmed samples complete."

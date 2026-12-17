@@ -26,3 +26,5 @@ ${PICARD} MarkDuplicates \
         ASSUME_SORT_ORDER=coordinate \
         REMOVE_DUPLICATES=true \
         CREATE_INDEX=true
+
+echo "Duplicate removal complete."

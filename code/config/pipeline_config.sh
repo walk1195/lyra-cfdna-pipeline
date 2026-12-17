@@ -1,13 +1,13 @@
 #!/bin/bash
 
 # ==========================================================================================
-# Setting vars - editable
+# Setting vars - EDIT THIS SECTION FOR NEW RUNS
 # ==========================================================================================
 export MERGE_FASTQ="F" # update for each run
 export PLATFORM="ultima"
 
-#export PROJ_ID="lyra1_pool1"
-export PROJ_ID="proj132"
+export PROJ_ID="lyra1_pool1"
+#export PROJ_ID="proj132"
 export BASE_DIR="/projects/standard/modianoj/shared/walk1195/lyra_cfdna_pipeline" # scratch first, check size, move to main
 export OUT_DIR="${BASE_DIR}/out/${PROJ_ID}"
 export TMP_DIR="${BASE_DIR}/out/${PROJ_ID}/tmp"
@@ -15,9 +15,9 @@ export LOG_DIR="${OUT_DIR}/logs"
 
 # Input data path
 ### new ultima plates:
-#export INPUT_DATA_DIR="/projects/standard/modianoj/data_delivery/umgc/2026-q3/449568-20260819_0044/Modiano_Project_145_Pool_1"
+export INPUT_DATA_DIR="/projects/standard/modianoj/data_delivery/umgc/2026-q3/449568-20260819_0044/Modiano_Project_145_Pool_1"
 ### proj132 samples:
-export INPUT_DATA_DIR="/scratch.global/walk1195/lyra"
+#export INPUT_DATA_DIR="/scratch.global/walk1195/lyra"
 
 export RAW_DIR="${BASE_DIR}/inputs/raw/${PROJ_ID}"
 

@@ -20,3 +20,5 @@ RG='@RG\tID:'"${SAMPLE}"'\tSM:'"${SAMPLE}"'\tPL:ULTIMA'
 bwa mem ${BWA_DIR} -t ${BWA_THREADS} -R "${RG}" ${TRIM_DIR}/${SAMPLE}_trimmed.fastq | samtools sort -@ 1 -T "${TMP_DIR}/${SAMPLE}.sort" -o ${BAM_DIR}/${SAMPLE}.bam
 
 ## Another option would be to use the Ultima Aligner..... but this is based in BWA-mem I think
+
+echo "Alignment complete."
